@@ -740,3 +740,17 @@ The final goal is a codebase containing only the complexity required to implemen
 - Do not overwrite, recompress, optimize in place, or otherwise rewrite the canonical PNG. Keep the uploaded source unchanged.
 - Platform-required derivatives may be generated only as raster derivatives of that PNG. Resizing and required raster packaging/container formats such as PNG size variants, ICO, or ICNS are allowed, but the visible artwork must remain unchanged: no cropping, padding, color changes, removed details, or other design edits unless explicitly requested.
 - If an older icon in another format is currently canonical, keep it until the project owner explicitly supplies a replacement PNG as the new app icon. Once supplied, that PNG becomes the canonical source and the asset pipeline should derive required icons from it rather than converting it to a vector source.
+
+### CI/CD Continuity Policy
+
+- Pending, queued, or running GitHub Actions workflows are temporary execution states, not terminal development blockers.
+- Never terminate an otherwise productive development session solely because CI is running.
+- Continue independent high-value implementation, testing, review, or remediation while awaiting CI results.
+- Enable protected auto-merge for eligible, reviewed, and authorized pull requests.
+- Use event-driven workflows for deterministic downstream integration and release steps where appropriate.
+- When no independent work remains, use bounded, resource-efficient waiting where supported by the execution environment.
+- Resume from existing workflow results without restarting completed work.
+- Do not repeatedly poll unchanged workflow states or unnecessarily restart workflows.
+- Preserve all required checks, independent approvals, repository protections, security boundaries, full repository-wide audits, and release acceptance criteria.
+- If execution limits prevent further waiting, persist exact workflow IDs, commit SHAs, PR numbers, pending checks, and the next executable action in the canonical checkpoint.
+- Distinguish temporary CI dependencies from genuine external blockers requiring owner intervention.
